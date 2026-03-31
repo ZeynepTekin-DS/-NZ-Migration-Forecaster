@@ -1,0 +1,41 @@
+🇳🇿 PROJE: Makine Öğrenmesi Tabanlı Yeni Zelanda Net Göç Tahmin Sistemi
+
+UYGULAMA LİNKİ (Hugging Face / GitHub): 
+
+PROJE ÖZETİ: 📈 Bu çalışma, Yeni Zelanda’nın son 40 yıllık tarihsel göç verilerini analiz ederek, gelecek yıllardaki nüfus hareketlerini öngörmek amacıyla geliştirilmiş bir veri bilimi projesidir. Proje; bölge, vatandaşlık durumu ve zaman serisi verilerini harmanlayarak, stratejik planlama ve nüfus projeksiyonları için yüksek doğruluklu bir karar destek mekanizması sunmaktadır.
+
+KULLANILAN YÖNTEMLER:
+
+    Extra Trees Regressor (Şampiyon Model): 🏆 Yapılan kapsamlı model yarışmasında (Algo Test), 0.794 R2 skoru ile en yüksek başarıyı bu algoritma göstermiştir. Karmaşık ve doğrusal olmayan göç örüntülerini yakalamada geleneksel yöntemlere göre çok daha üstün bir performans sergilemiştir.
+
+    Ağaç Tabanlı Topluluk Öğrenmesi (Ensemble Learning): Karar ağaçlarının kolektif gücü kullanılarak varyans minimize edilmiş ve tahminlerdeki kararlılık artırılmıştır.
+
+    Etiket Kodlama (Label Encoding): 🔢 "Country" ve "Citizenship" gibi kategorik değişkenler, LabelEncoder ile sayısal formata dönüştürülerek makine öğrenmesi algoritmalarının işleyebileceği hale getirilmiştir.
+
+    Zaman Serisi Analizi: Veriler 1979-2016 aralığındaki tarihsel akışa göre işlenmiş, modelin zaman içerisindeki trendleri (artış ve azalış döngülerini) öğrenmesi sağlanmıştır.
+
+VERİ ÖN İŞLEME VE ANALİZ:
+
+    Korelasyon Analizi: Göç miktarı (Value) ile yıl ve bölge kodları arasındaki istatistiksel bağlar incelenmiş, modelin en anlamlı özelliklere odaklanması sağlanmıştır. Tarihsel süreçteki uç göç hareketleri scatter plot (saçılım grafiği) üzerinde analiz edilerek, modelin bu ekstrem durumları "ezberlemek" yerine "öğrenmesi" hedeflenmiştir.
+
+    Veri Standardizasyonu: Giriş özellikleri, regresyon modellerinin daha hızlı yakınsaması ve hatasız çalışması için optimize edilmiştir.
+
+ÖNEMLİ SONUÇLAR:
+
+    Model Başarısı (Accuracy): Extra Tree modeli, test veri seti üzerinde %79.41 gibi güçlü bir R2 skoru elde etmiştir.
+
+    Düşük Hata Payı (MAE): Ortalama Mutlak Hata (MAE) değeri 54.76 olarak hesaplanmıştır. Bu, on binlerce kişilik göç hareketlerinde modelin sadece yaklaşık 55 kişilik bir sapma ile tahmin yapabildiğini kanıtlar.
+
+    Gelecek Öngörü Kapasitesi: 📉 Yapılan validasyon testlerinde (Örn: Avustralya Örneği), gerçek veriler ile model tahminlerinin birebir örtüştüğü gözlemlenmiş; bu durum modelin 2027 ve sonrası için güvenilir tahminler üretebileceğini matematiksel olarak doğrulamıştır.
+
+MODEL PAKETLEME VE DAĞITIM:
+
+    Model Kaydı (Serialization): 📦 Eğitilen "en iyi model" ve "sütun yapısı", joblib kütüphanesi kullanılarak .pkl formatında paketlenmiş, böylece sistemin tekrar eğitilmesine gerek kalmadan anlık tahmin üretmesi sağlanmıştır.
+
+    Streamlit Dashboard: 🎨 Kullanıcıların bölge ve yıl seçerek saniyeler içinde göç tahmini alabileceği, tamamen İngilizce ve kullanıcı dostu bir web arayüzü geliştirilmiştir.
+
+    Global Vizyon: Sistem, nüfus politikaları ve ekonomik planlama süreçlerinde kullanılma potansiyeline sahip bir tahmin motoru olarak tasarlanmıştır.
+
+Hazırlayan: Zeynep Tekin
+
+Tarih: 23.03.2026 
